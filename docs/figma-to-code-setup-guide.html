@@ -1,0 +1,463 @@
+<title>Figma → Code: A Setup Guide</title>
+<style>
+  :root {
+    --ink: #14171e;
+    --ink-soft: #454c5e;
+    --ink-faint: #6b7280;
+    --ground: #f5f6f9;
+    --surface: #ffffff;
+    --line: #e3e6ed;
+    --line-strong: #cfd4de;
+    --accent: #4f6bed;
+    --accent-deep: #2f42a8;
+    --accent-wash: #eef1fe;
+    --good: #157f43;
+    --good-wash: #e7f5ed;
+    --good-line: #bfe3cd;
+    --bad: #c23636;
+    --bad-wash: #fbeced;
+    --bad-line: #f0cdce;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --measure: 42rem;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 60rem; margin: 0 auto; padding: 0 24px; }
+  .measure { max-width: var(--measure); }
+
+  /* ---- Masthead ---- */
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, #fff, var(--ground));
+  }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kicker::before {
+    content: "";
+    width: 22px; height: 2px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  h1 {
+    font-size: clamp(2rem, 5.5vw, 3.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 720;
+    margin: 20px 0 0;
+    text-wrap: balance;
+    max-width: 20ch;
+  }
+  h1 .em { color: var(--accent); }
+  .standfirst {
+    margin: 20px 0 0;
+    font-size: 1.18rem;
+    color: var(--ink-soft);
+    max-width: 40rem;
+    text-wrap: pretty;
+  }
+  header.top .wrap { padding-top: 56px; padding-bottom: 52px; }
+
+  main .wrap { padding-top: 8px; padding-bottom: 8px; }
+  section { padding: 46px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+
+  h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    font-weight: 680;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 14px;
+  }
+  p { margin: 0 0 16px; }
+  p.lead { color: var(--ink-soft); }
+  strong { font-weight: 650; }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: #eceef3;
+    color: var(--accent-deep);
+    padding: 0.12em 0.4em;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* ---- Signals table ---- */
+  .table-scroll { overflow-x: auto; margin-top: 22px; }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; }
+  thead th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: left;
+    font-weight: 600;
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  tbody td {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    font-size: 15.5px;
+  }
+  tbody tr td:first-child { padding-right: 28px; width: 46%; }
+  td .arrow { color: var(--accent); font-family: var(--font-mono); }
+
+  /* ---- Comparison ---- */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .col {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .col-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    font-weight: 640;
+    font-size: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  .col.bad .col-head { background: var(--bad-wash); color: var(--bad); border-bottom-color: var(--bad-line); }
+  .col.good .col-head { background: var(--good-wash); color: var(--good); border-bottom-color: var(--good-line); }
+  .mark {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+    flex: none; color: #fff;
+  }
+  .col.bad .mark { background: var(--bad); }
+  .col.good .mark { background: var(--good); }
+  .col ul { list-style: none; margin: 0; padding: 12px 18px 6px; }
+  .col li {
+    position: relative;
+    padding: 7px 0 7px 22px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    border-bottom: 1px dashed var(--line);
+  }
+  .col li:last-child { border-bottom: 0; }
+  .col li::before {
+    position: absolute; left: 0; top: 7px;
+    font-family: var(--font-mono); font-size: 13px; font-weight: 700;
+  }
+  .col.bad li::before { content: "\00d7"; color: var(--bad); }
+  .col.good li::before { content: "\2713"; color: var(--good); }
+  .col li code { white-space: normal; }
+  .outcome {
+    margin: 4px 18px 16px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    background: var(--ground);
+    color: var(--ink-soft);
+  }
+  .outcome b { color: var(--ink); font-weight: 640; }
+  .outcome .label {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink-faint); display: block; margin-bottom: 4px;
+  }
+
+  /* ---- Rules checklist ---- */
+  .rules { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+  .rules li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 16px 18px;
+  }
+  .rules .box {
+    width: 20px; height: 20px; margin-top: 1px;
+    border: 1.5px solid var(--accent);
+    border-radius: 5px;
+    display: grid; place-items: center;
+    color: var(--accent);
+    flex: none;
+  }
+  .rules .box svg { width: 12px; height: 12px; }
+  .rules h3 { margin: 0 0 3px; font-size: 16px; font-weight: 650; letter-spacing: -0.005em; }
+  .rules p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+  /* ---- File shape ---- */
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 22px; }
+  .stage {
+    flex: 1 1 160px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 16px 18px;
+    position: relative;
+  }
+  .stage .n {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--accent); font-weight: 700;
+  }
+  .stage h4 { margin: 6px 0 4px; font-size: 15.5px; font-weight: 650; }
+  .stage p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+  .flow .sep {
+    align-self: center; color: var(--line-strong);
+    font-family: var(--font-mono); font-size: 18px; flex: 0 0 auto;
+  }
+
+  /* ---- Test callout ---- */
+  .test {
+    background: var(--ink);
+    color: #eef1f6;
+    border-radius: 14px;
+    padding: 30px 30px 26px;
+    margin-top: 8px;
+  }
+  .test .eyebrow { color: #8ea0ff; }
+  .test h2 { color: #fff; }
+  .test p.lead { color: #b9c0cf; }
+  .test ol { margin: 20px 0 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 12px; }
+  .test li {
+    counter-increment: q;
+    display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: baseline;
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 9px;
+    font-size: 15.5px;
+  }
+  .test li::before {
+    content: counter(q);
+    font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+    color: #0e1016; background: #8ea0ff;
+    width: 24px; height: 24px; border-radius: 6px;
+    display: grid; place-items: center;
+  }
+  .test .verdict {
+    margin-top: 18px; font-size: 14px; color: #b9c0cf;
+    font-family: var(--font-mono);
+  }
+  .test .verdict b { color: #7ee0a3; font-weight: 600; }
+  .test code { background: rgba(255,255,255,0.1); color: #cdd6ff; }
+
+  /* ---- Closing ---- */
+  .pairs {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    margin-top: 20px; font-family: var(--font-mono); font-size: 14px;
+  }
+  .chip {
+    padding: 8px 13px; border-radius: 7px; border: 1px solid var(--line-strong);
+    background: var(--surface); font-weight: 500;
+  }
+  .chip.fig { color: var(--accent-deep); }
+  .pairs .link { color: var(--accent); font-weight: 700; }
+
+  footer.note {
+    font-size: 13.5px; color: var(--ink-faint); line-height: 1.55;
+    border-top: 1px solid var(--line);
+    padding: 24px 0 60px;
+  }
+  footer.note b { color: var(--ink-soft); }
+
+  a { color: var(--accent-deep); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .compare { grid-template-columns: 1fr; }
+    .flow .sep { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <span class="kicker">Figma&nbsp;→&nbsp;Code · Setup Guide</span>
+    <h1>Make your Figma <span class="em">link</span> to the codebase.</h1>
+    <p class="standfirst">A model — or a developer — can only map a design to your code when the design <em>points at it</em>. Here's how to structure a Figma file so that link exists. No Code Connect, no Enterprise plan required — just conventions.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section>
+      <p class="eyebrow">The mental model</p>
+      <h2>The link is matching, not magic.</h2>
+      <div class="measure">
+        <p class="lead">A model has no innate sense of your repo. Looking at Figma, it can read exactly four things — and it links to code by finding the <strong>corresponding</strong> thing in your project. Set the file up so each of these has a match, and the link forms on its own.</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>What the file exposes in Figma</th><th>What it links to in code</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Component</strong> name — <code>Button</code></td><td><span class="arrow">→</span> the component file — <code>Button.svelte</code></td></tr>
+            <tr><td><strong>Variant properties</strong> — <code>Style=primary</code>, <code>Size=lg</code></td><td><span class="arrow">→</span> the props — <code>variant="primary" size="lg"</code></td></tr>
+            <tr><td><strong>Variables</strong> — <code>accent/base</code>, <code>space/4</code></td><td><span class="arrow">→</span> the tokens — <code>var(--accent)</code>, <code>16px</code></td></tr>
+            <tr><td><strong>Layer names + auto-layout</strong> — <code>header</code>, <code>row</code></td><td><span class="arrow">→</span> the structure — which piece is what</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">The problem, precisely</p>
+      <h2>Why "a pile of random layers" can't be linked.</h2>
+      <div class="measure">
+        <p class="lead">When a screen is loose rectangles, stray text, and <code>Frame&nbsp;37</code>s with hardcoded fills, none of those four signals exist. The model has nothing to match — so it falls back to describing a screenshot.</p>
+      </div>
+      <div class="compare">
+        <div class="col bad">
+          <div class="col-head"><span class="mark">×</span> Random layers</div>
+          <ul>
+            <li>Rectangles &amp; text, no components</li>
+            <li>Fills hardcoded — <code>#4F6BED</code></li>
+            <li>Layers named <code>Frame 37</code>, <code>Group 4</code></li>
+            <li>Screens copy-pasted or detached</li>
+            <li>Icons flattened into vectors</li>
+          </ul>
+          <div class="outcome">
+            <span class="label">What the model can produce</span>
+            <b>Pixels only.</b> Generic <code>&lt;div&gt;</code>s with guessed hex and spacing. It can't know <code>Button.svelte</code> exists — nothing in the file points at it.
+          </div>
+        </div>
+        <div class="col good">
+          <div class="col-head"><span class="mark">✓</span> Linkable structure</div>
+          <ul>
+            <li>Every element is a component <b>instance</b></li>
+            <li>Every color is a <b>variable</b></li>
+            <li>Layers named by role — <code>header</code></li>
+            <li>Screens composed from instances</li>
+            <li>Names &amp; variants mirror the props</li>
+          </ul>
+          <div class="outcome">
+            <span class="label">What the model can produce</span>
+            <b>Your code.</b> It maps the instance to <code>Button.svelte</code>, reads <code>Style=primary</code> off the variant, and emits <code>&lt;Button variant="primary"&gt;</code> — no translation.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">What to tell the team</p>
+      <h2>Six rules that create the link.</h2>
+      <ul class="rules">
+        <li>
+          <span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6.5 4.3 10 11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Reusable things are Components; screens are instances.</h3><p>Never copy-paste or detach. The instance is the unit that maps to a code component — a detached copy maps to nothing.</p></div>
+        </li>
+        <li>
+          <span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6.5 4.3 10 11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Match names to code, 1&#8288;:&#8288;1.</h3><p>Figma component name = code component name. Variant properties = the props, same words — <code>Style</code>&nbsp;→&nbsp;<code>variant</code>, values <code>primary / secondary / ghost</code>.</p></div>
+        </li>
+        <li>
+          <span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6.5 4.3 10 11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>No hardcoded values — bind Variables.</h3><p>Color, spacing, radius, type all reference variables named like your tokens. A raw hex has no link; <code>accent/base</code> does.</p></div>
+        </li>
+        <li>
+          <span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6.5 4.3 10 11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Name every layer by role.</h3><p><code>header</code>, <code>row</code>, <code>actions</code> — never <code>Frame&nbsp;37</code>. Names are the handles scripts, dev mode, and models grab onto.</p></div>
+        </li>
+        <li>
+          <span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6.5 4.3 10 11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Auto-layout everywhere.</h3><p>Nest it the way your components compose. Auto-layout is what a flex/stack layout reads back as; absolute positioning reads as noise.</p></div>
+        </li>
+        <li>
+          <span class="box"><svg viewBox="0 0 12 12" fill="none"><path d="M1 6.5 4.3 10 11 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><h3>Organize the file so dependencies are visible.</h3><p>Tokens → Components → Patterns → Screens. The order tells the reader — and the model — what builds on what.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <p class="eyebrow">File shape</p>
+      <h2>One direction of dependency, top to bottom.</h2>
+      <div class="measure"><p class="lead">This ordering isn't decoration — it's the real dependency chain. Each layer may only use the one before it, which is exactly what keeps the file legible and stable.</p></div>
+      <div class="flow">
+        <div class="stage"><span class="n">01 · TOKENS</span><h4>Variables</h4><p>Primitives → semantic aliases, with light/dark as modes. The vocabulary.</p></div>
+        <div class="sep">→</div>
+        <div class="stage"><span class="n">02 · COMPONENTS</span><h4>Variant sets</h4><p>Each primitive, bound to tokens, props mirroring code. The words.</p></div>
+        <div class="sep">→</div>
+        <div class="stage"><span class="n">03 · PATTERNS</span><h4>Compositions</h4><p>Toolbars, forms — assembled from instances, nothing flattened. The phrases.</p></div>
+        <div class="sep">→</div>
+        <div class="stage"><span class="n">04 · SCREENS</span><h4>Real pages</h4><p>Whole views, still made of instances that resolve all the way down.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="test">
+        <p class="eyebrow">The 10-second check</p>
+        <h2>Is this screen linkable?</h2>
+        <p class="lead">Point at any element and ask three questions. Three yeses and a model can map it to code.</p>
+        <ol>
+          <li>Can I name the <b>code component</b> this element is?</li>
+          <li>Can I name the <b>variable</b> behind each of its colors?</li>
+          <li>Can I read its <b>props</b> straight off the variant panel?</li>
+        </ol>
+        <p class="verdict"><b>Three yeses</b> → linkable. &nbsp; A nameless rectangle with a <code>#</code>hex fill → no.</p>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">The other half</p>
+      <h2>Design and code as matched pairs.</h2>
+      <div class="measure">
+        <p class="lead">Everything above runs both ways. Keep each Figma component and its code component a matched pair — same name, same props — and when you add new UI, create the two together rather than one then the other. That pairing is what lets you design <em>with the code in mind</em>, and build <em>with the design in mind</em>.</p>
+      </div>
+      <div class="pairs">
+        <span class="chip fig">Button (Figma)</span>
+        <span class="link">↔</span>
+        <span class="chip">Button.svelte</span>
+        <span class="link">↔</span>
+        <span class="chip fig">Style=primary</span>
+        <span class="link">↔</span>
+        <span class="chip">variant="primary"</span>
+      </div>
+    </section>
+
+    <footer class="note">
+      <p><b>On Code Connect.</b> Figma's Code Connect makes this link <em>explicit</em> — it prints your literal component snippet in Dev Mode. It's an <b>Organization / Enterprise</b> feature and needs a Dev seat. Worth knowing it exists, but it isn't required: everything in this guide creates an <em>implicit</em> link a model reads directly from names, variables, and structure — on any plan. Code Connect is the last mile, not the road.</p>
+    </footer>
+
+  </div>
+</main>
