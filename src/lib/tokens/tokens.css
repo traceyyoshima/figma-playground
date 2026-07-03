@@ -1,0 +1,155 @@
+/* =============================================================================
+ * DESIGN TOKENS  —  the single source of truth
+ *
+ * This file mirrors, 1:1, how you would structure Figma *Variables*:
+ *
+ *   Tier 1  PRIMITIVES   raw, un-opinionated palette / scale values
+ *                        (Figma: a "Primitives" variable collection)
+ *
+ *   Tier 2  SEMANTICS    named by ROLE, aliased onto primitives
+ *                        (Figma: a "Semantic" collection with modes)
+ *
+ * Components are ONLY allowed to reference Tier-2 semantic tokens. That single
+ * rule is what lets a model (or a human) reason about the UI structurally:
+ * change the meaning in one place, every component follows.
+ *
+ * Theme switching == swapping the semantic layer (see [data-theme] below), the
+ * exact analogue of switching a Figma variable *mode*.
+ * ========================================================================== */
+
+:root {
+  /* ---- Tier 1: PRIMITIVES ------------------------------------------------ */
+
+  /* palette */
+  --p-white:      #ffffff;
+  --p-black:      #0b0d12;
+
+  --p-gray-50:    #f7f8fa;
+  --p-gray-100:   #eceef2;
+  --p-gray-200:   #dde1e8;
+  --p-gray-300:   #c3c9d4;
+  --p-gray-400:   #9aa2b1;
+  --p-gray-500:   #6b7280;
+  --p-gray-600:   #4b5263;
+  --p-gray-700:   #343a48;
+  --p-gray-800:   #20242e;
+  --p-gray-900:   #14171e;
+
+  --p-brand-50:   #eef2ff;
+  --p-brand-100:  #dbe4ff;
+  --p-brand-300:  #a5b8ff;
+  --p-brand-500:  #4f6bed;
+  --p-brand-600:  #3d55d1;
+  --p-brand-700:  #2f42a8;
+
+  --p-green-100:  #d7f4e3;
+  --p-green-500:  #1fab5a;
+  --p-green-600:  #178c49;
+
+  --p-amber-100:  #fdeecb;
+  --p-amber-500:  #e39a17;
+
+  --p-red-100:    #fbdcdc;
+  --p-red-500:    #d94848;
+
+  /* spacing scale (4pt grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* radius scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* type scale */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-xs:   12px;
+  --text-sm:   13px;
+  --text-md:   15px;
+  --text-lg:   18px;
+  --text-xl:   24px;
+  --text-2xl:  32px;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold: 600;
+  --weight-bold:    700;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* elevation */
+  --shadow-sm: 0 1px 2px rgba(11, 13, 18, 0.06);
+  --shadow-md: 0 4px 16px rgba(11, 13, 18, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 13, 18, 0.12);
+
+  /* motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+}
+
+/* ---- Tier 2: SEMANTICS  (mode = light) ---------------------------------- */
+:root,
+[data-theme="light"] {
+  --bg-canvas:     var(--p-gray-50);
+  --bg-surface:    var(--p-white);
+  --bg-raised:     var(--p-white);
+  --bg-muted:      var(--p-gray-100);
+  --bg-inverse:    var(--p-gray-900);
+
+  --border-subtle: var(--p-gray-200);
+  --border-strong: var(--p-gray-300);
+
+  --text-primary:   var(--p-gray-900);
+  --text-secondary: var(--p-gray-500);
+  --text-inverse:   var(--p-white);
+  --text-on-accent: var(--p-white);
+
+  --accent:         var(--p-brand-500);
+  --accent-hover:   var(--p-brand-600);
+  --accent-subtle:  var(--p-brand-50);
+  --accent-text:    var(--p-brand-600);
+
+  --status-success:      var(--p-green-600);
+  --status-success-bg:   var(--p-green-100);
+  --status-warning:      var(--p-amber-500);
+  --status-warning-bg:   var(--p-amber-100);
+  --status-danger:       var(--p-red-500);
+  --status-danger-bg:    var(--p-red-100);
+}
+
+/* ---- Tier 2: SEMANTICS  (mode = dark) ----------------------------------- */
+[data-theme="dark"] {
+  --bg-canvas:     var(--p-black);
+  --bg-surface:    var(--p-gray-900);
+  --bg-raised:     var(--p-gray-800);
+  --bg-muted:      var(--p-gray-800);
+  --bg-inverse:    var(--p-gray-50);
+
+  --border-subtle: var(--p-gray-800);
+  --border-strong: var(--p-gray-700);
+
+  --text-primary:   var(--p-gray-50);
+  --text-secondary: var(--p-gray-400);
+  --text-inverse:   var(--p-gray-900);
+  --text-on-accent: var(--p-white);
+
+  --accent:         var(--p-brand-500);
+  --accent-hover:   var(--p-brand-300);
+  --accent-subtle:  rgba(79, 107, 237, 0.16);
+  --accent-text:    var(--p-brand-300);
+
+  --status-success:      var(--p-green-500);
+  --status-success-bg:   rgba(31, 171, 90, 0.16);
+  --status-warning:      var(--p-amber-500);
+  --status-warning-bg:   rgba(227, 154, 23, 0.16);
+  --status-danger:       var(--p-red-500);
+  --status-danger-bg:    rgba(217, 72, 72, 0.16);
+}
